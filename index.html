@@ -37,7 +37,8 @@ a{color:inherit}
 .panel .wordmark em{font-style:italic;color:var(--amber)}
 .panel .sub{margin-top:10px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;font-weight:600;color:rgba(245,239,228,0.62)}
 .panel-photo{position:relative;flex:1;min-height:180px;overflow:hidden;margin:8px 0 0}
-.panel-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s var(--ease)}
+.panel-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s var(--ease);animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,1.5%)}}
 .panel-photo img.on{opacity:1}
 .panel-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 32px 16px;background:linear-gradient(transparent,rgba(10,7,5,0.78));font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:rgba(245,239,228,0.9);z-index:2}
 .panel-info{padding:22px 32px 28px;display:flex;flex-direction:column;gap:14px}
@@ -46,10 +47,18 @@ a{color:inherit}
 .panel-info .curator b{color:#fff;font-weight:600}
 .panel-info .curator a{color:var(--amber);text-decoration:none}
 .panel-info .curator a:hover{text-decoration:underline}
-.panel-cta{display:inline-flex;justify-content:center;align-items:center;gap:10px;background:var(--amber);color:#171310;border:0;border-radius:100px;padding:15px 26px;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;transition:transform 150ms ease-out,background 0.3s}
+.panel-cta{position:relative;overflow:hidden;display:inline-flex;justify-content:center;align-items:center;gap:10px;background:var(--amber);color:#171310;border:0;border-radius:100px;padding:15px 26px;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;transition:transform 150ms ease-out,background 0.3s}
+.panel-cta::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,0.55),transparent);transform:skewX(-18deg);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%{left:-60%}35%{left:120%}100%{left:120%}}
 .panel-cta:hover{background:#e6b655}
 .panel-cta:active{transform:scale(0.96)}
 .panel .hours{font-size:12px;color:rgba(245,239,228,0.55);letter-spacing:0.06em;text-align:center}
+
+/* Panel content settles in on load (rise and fade, staggered) */
+@keyframes settleIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.panel-top{animation:settleIn 0.8s var(--ease) both}
+.panel-photo{animation:settleIn 0.8s var(--ease) 0.12s both}
+.panel-info{animation:settleIn 0.8s var(--ease) 0.24s both}
 
 /* ============ SCROLLING SIDE (right two-thirds) ============ */
 .main{margin-left:max(var(--panel-w),330px);padding:0 clamp(24px,4.5vw,72px)}
@@ -154,7 +163,9 @@ footer.foot .credit{letter-spacing:0.1em;text-transform:uppercase;font-size:11px
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   html.js .rv{opacity:1;transform:none;transition:none}
-  .panel-photo img{transition:none}
+  .panel-photo img{transition:none;animation:none}
+  .panel-cta::after{display:none}
+  .panel-top,.panel-photo,.panel-info{animation:none}
   .faq-a{transition:none}
   *{transition-duration:0.01ms!important}
 }
@@ -401,17 +412,15 @@ footer.foot .credit{letter-spacing:0.1em;text-transform:uppercase;font-size:11px
     rvEls.forEach(function(el){ io.observe(el); });
   }
 
-  /* ---- The one quiet trick: panel photo crossfades when formats chapter enters ---- */
+  /* ---- Living panel: the two crops crossfade on a timer, not on scroll ---- */
   var panelImgs = document.querySelectorAll('#panelPhoto img');
-  var formatsSec = document.getElementById('formats');
-  if ('IntersectionObserver' in window && panelImgs.length === 2) {
-    var pio = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) { panelImgs[0].classList.remove('on'); panelImgs[1].classList.add('on'); }
-        else if (en.boundingClientRect.top > 0) { panelImgs[1].classList.remove('on'); panelImgs[0].classList.add('on'); }
-      });
-    }, { threshold: 0.05 });
-    pio.observe(formatsSec);
+  if (!reduced && panelImgs.length === 2) {
+    var curCrop = 0;
+    setInterval(function(){
+      panelImgs[curCrop].classList.remove('on');
+      curCrop = (curCrop + 1) % panelImgs.length;
+      panelImgs[curCrop].classList.add('on');
+    }, 7000);
   }
 
   /* ---- FAQ accordion ---- */
