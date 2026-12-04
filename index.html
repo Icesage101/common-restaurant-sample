@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Room at Common | Private Events in Savannah | Common Restaurant</title>
+<meta name="description" content="The Room at Common is a private event space above Broughton Street in Savannah, Georgia, for rehearsal dinners, post-convention events and intimate private gatherings. Every event starts with our Event Curator, Leah Ralph.">
+<meta property="og:title" content="The Room at Common | Private Events at Common Restaurant, Savannah">
+<meta property="og:description" content="A private event space perched above Broughton Street in a nationally registered historic building. Rehearsal dinners, corporate evenings and intimate gatherings for 8 to 80 guests.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17140f;
+  --coal:#1e1a13;
+  --coal2:#26211a;
+  --panel:#2b251c;
+  --line:rgba(232,201,138,.22);
+  --amber:#e0a83e;
+  --amber2:#e8c98a;
+  --cream:#f3ead9;
+  --muted:#b8ab93;
+  --radius:18px;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-height:1.15}
+img{display:block;max-width:100%}
+a{color:var(--amber2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#1c1503;font-weight:600;font-size:.95rem;padding:15px 30px;border-radius:999px;border:1px solid var(--amber);text-decoration:none;cursor:pointer;transition:transform .15s ease-out,background .2s;position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .5s ease}
+.btn:hover::after{left:130%}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(243,234,217,.4)}
+.btn.ghost:hover{border-color:var(--amber2);color:var(--amber2)}
+
+/* Nav */
+header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(23,20,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:'Libre Caslon Text',serif;font-size:1.3rem;color:var(--cream);text-decoration:none;letter-spacing:.02em}
+.brand span{color:var(--amber)}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{color:var(--cream);text-decoration:none;font-size:.9rem;font-weight:500}
+.nav-links a:hover{color:var(--amber2)}
+.nav-cta{padding:11px 22px;font-size:.85rem}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:10px}
+.burger span{display:block;width:26px;height:2px;background:var(--cream);margin:6px 0;transition:.3s}
+.mobile-menu{display:none;background:var(--coal);border-bottom:1px solid var(--line);padding:10px 24px 22px}
+.mobile-menu a{display:block;color:var(--cream);text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(243,234,217,.08);font-weight:500}
+.mobile-menu.open{display:block}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,20,15,.45) 0%,rgba(23,20,15,.25) 40%,rgba(23,20,15,.92) 88%)}
+.hero-inner{position:relative;z-index:2;padding:150px 0 90px;width:100%}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.9rem);max-width:15ch;margin:18px 0 20px}
+.hero h1 em{font-style:italic;color:var(--amber2)}
+.hero-line{display:block;overflow:hidden}
+.hero-line>span{display:block}
+.hero .lede{max-width:56ch;color:#e9dfc9;font-size:1.08rem}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+.hero-facts{display:flex;gap:14px;flex-wrap:wrap;margin-top:44px}
+.hero-fact{border:1px solid var(--line);background:rgba(30,26,19,.72);border-radius:14px;padding:14px 20px;backdrop-filter:blur(6px)}
+.hero-fact b{display:block;font-family:'Libre Caslon Text',serif;font-size:1.25rem;color:var(--amber2);font-weight:400}
+.hero-fact small{color:var(--muted);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* Marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--coal);overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:'Libre Caslon Text',serif;font-style:italic;font-size:1.05rem;color:var(--amber2);padding:0 26px;white-space:nowrap}
+.marquee-track i{color:var(--amber);font-style:normal;padding:0 2px;align-self:center}
+@keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:104px 0}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);margin:14px 0 14px}
+.sec-head p{color:var(--muted)}
+
+/* The Space */
+.space-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.space-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.space-photo img{width:100%;height:520px;object-fit:cover;transition:transform .8s ease}
+.space-photo:hover img{transform:scale(1.05)}
+.space-copy h2{font-size:clamp(2rem,4vw,2.9rem);margin:14px 0 16px}
+.space-copy p{color:var(--muted);margin-bottom:16px}
+.space-list{list-style:none;margin-top:24px;display:grid;gap:12px}
+.space-list li{display:flex;gap:12px;align-items:flex-start;color:#e9dfc9;font-size:.97rem}
+.space-list li::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-top:9px}
+
+/* Event cards */
+#events{background:var(--coal)}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.card{grid-column:span 2;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card.wide{grid-column:span 3}
+.card img{width:100%;height:190px;object-fit:cover;transition:transform .8s ease}
+.card:hover img{transform:scale(1.06)}
+.card-body{padding:28px 26px 30px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.45rem}
+.card .tag{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.card p{color:var(--muted);font-size:.94rem}
+.card ul{list-style:none;margin-top:6px;display:grid;gap:7px;font-size:.9rem;color:#e9dfc9}
+.card ul li{display:flex;justify-content:space-between;gap:14px;border-top:1px solid rgba(243,234,217,.09);padding-top:7px}
+.card ul li span:first-child{color:var(--muted)}
+.card .price{margin-top:auto;padding-top:14px;font-family:'Libre Caslon Text',serif;font-size:1.15rem;color:var(--amber2)}
+.card .price small{display:block;font-family:'Inter',sans-serif;font-size:.74rem;color:var(--muted);margin-top:3px}
+
+/* Timeline */
+.timeline{position:relative;max-width:820px;margin:0 auto;padding-left:38px}
+.timeline::before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--amber),rgba(224,168,62,.15))}
+.tl-step{position:relative;padding:0 0 44px 26px}
+.tl-step:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-38px;top:4px;width:22px;height:22px;border-radius:50%;border:2px solid var(--amber);background:var(--ink)}
+.tl-dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--amber)}
+.tl-step .when{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.tl-step h3{font-size:1.5rem;margin:8px 0 8px}
+.tl-step p{color:var(--muted);max-width:58ch}
+
+/* Parallax band */
+.parallax{position:relative;height:440px;overflow:hidden;border-radius:0}
+.parallax img{position:absolute;left:0;top:-18%;width:100%;height:136%;object-fit:cover;will-change:transform}
+.parallax-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,20,15,.82),rgba(23,20,15,.25))}
+.parallax-copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1180px;margin:0 auto;padding:0 24px}
+.parallax-copy h2{font-size:clamp(1.9rem,4vw,2.8rem);max-width:20ch}
+.parallax-copy p{color:#e9dfc9;max-width:52ch;margin-top:12px}
+
+/* Menus note */
+.menus{background:var(--coal)}
+.menus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.menu-note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
+.menu-note h3{font-size:1.3rem;margin-bottom:10px}
+.menu-note p{color:var(--muted);font-size:.94rem}
+
+/* FAQ */
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:14px}
+.faq-item{background:var(--coal2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;color:var(--cream);font-family:'Libre Caslon Text',serif;font-size:1.12rem;text-align:left;padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .chev{color:var(--amber);font-size:1.3rem;transition:transform .3s;flex:0 0 auto}
+.faq-item.open .chev{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 26px 24px;color:var(--muted);font-size:.96rem}
+
+/* Enquiry */
+#enquire{background:linear-gradient(180deg,var(--ink),#211a10)}
+.enquiry-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.enquiry-copy h2{font-size:clamp(2rem,4vw,2.9rem);margin:14px 0 16px}
+.enquiry-copy p{color:var(--muted);margin-bottom:16px}
+.contact-lines{display:grid;gap:10px;margin-top:22px;font-size:.97rem}
+.contact-lines b{color:var(--amber2);font-weight:600}
+form{background:var(--coal2);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;box-shadow:var(--shadow)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.field{margin-bottom:18px}
+input,select,textarea{width:100%;background:#171310;border:1px solid rgba(243,234,217,.18);border-radius:10px;color:var(--cream);font-family:'Inter',sans-serif;font-size:.97rem;padding:13px 15px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+textarea{resize:vertical;min-height:96px}
+.form-note{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+/* Footer */
+footer{background:#100d08;border-top:1px solid var(--line);padding:64px 0 40px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:44px}
+footer h4{font-family:'Libre Caslon Text',serif;font-weight:400;font-size:1.1rem;margin-bottom:14px;color:var(--amber2)}
+footer p,footer a{color:var(--muted);font-size:.92rem;text-decoration:none}
+footer a:hover{color:var(--amber2)}
+.foot-list{display:grid;gap:8px}
+.foot-base{border-top:1px solid rgba(243,234,217,.09);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+
+/* Floating email button */
+.float-mail{position:fixed;right:22px;bottom:22px;z-index:70;width:58px;height:58px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.5);text-decoration:none;transition:transform .15s ease-out}
+.float-mail:active{transform:scale(.96)}
+.float-mail svg{width:26px;height:26px;fill:#1c1503}
+
+@media(max-width:960px){
+  .cards{grid-template-columns:1fr 1fr}
+  .card,.card.wide{grid-column:span 1}
+  .card:last-child{grid-column:span 2}
+  .menus-grid{grid-template-columns:1fr}
+  .space-grid,.enquiry-grid{grid-template-columns:1fr}
+  .space-photo img{height:380px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .nav-links{display:none}
+  .burger{display:block}
+  .cards{grid-template-columns:1fr}
+  .card:last-child{grid-column:span 1}
+  .form-row{grid-template-columns:1fr}
+  section{padding:76px 0}
+  .hero-inner{padding:130px 0 70px}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Common <span>Restaurant</span></a>
+    <nav class="nav-links">
+      <a href="#space">The Room</a>
+      <a href="#events">Event Formats</a>
+      <a href="#evening">Your Evening</a>
+      <a href="#menus">Menus</a>
+      <a href="#faq">Questions</a>
+      <a class="btn nav-cta" href="#enquire">Enquire</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#space">The Room</a>
+    <a href="#events">Event Formats</a>
+    <a href="#evening">Your Evening</a>
+    <a href="#menus">Menus</a>
+    <a href="#faq">Questions</a>
+    <a href="#enquire">Enquire</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-media"><img class="hero-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2000&auto=format&fit=crop" alt="An evening table set for dinner at Common Restaurant"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-inner">
+    <p class="kicker hero-kicker">The Room at Common · Savannah, Georgia</p>
+    <h1>
+      <span class="hero-line"><span>Private evenings,</span></span>
+      <span class="hero-line"><span><em>above Broughton Street.</em></span></span>
+    </h1>
+    <p class="lede hero-lede">The Room at Common is our private event space in a nationally registered historic building in Savannah's Historic District. Rehearsal dinners, post-convention events and intimate private gatherings, looked after by a dedicated event team from the first email to the last toast.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#enquire">Start an Enquiry</a>
+      <a class="btn ghost" href="#events">See the Event Formats</a>
+    </div>
+    <div class="hero-facts">
+      <div class="hero-fact"><b>8 to 80 guests</b><small>Across five formats</small></div>
+      <div class="hero-fact"><b>Up to 5 hours</b><small>Exclusive evening access</small></div>
+      <div class="hero-fact"><b>118 E. Broughton St</b><small>Historic District</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Rehearsal Dinners</span><i>·</i><span>Post-Convention Events</span><i>·</i><span>Corporate Boards</span><i>·</i><span>Cocktail Receptions</span><i>·</i><span>Chef's Tasting Evenings</span><i>·</i><span>Intimate Gatherings</span><i>·</i>
+  </div>
+</div>
+
+<!-- THE SPACE -->
+<section id="space">
+  <div class="wrap space-grid">
+    <div class="space-photo reveal"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1400&auto=format&fit=crop" alt="Warm dining room interior with set tables" loading="lazy"></div>
+    <div class="space-copy reveal">
+      <p class="kicker">The Space</p>
+      <h2>Perched above the bustle of Broughton Street</h2>
+      <p>The Room sits above the main dining room, inside the walls of a national historically registered building. It pairs Southern charm with bohemian elegance, a sophisticated escape from the typical convention floor or hotel ballroom, and just a short trip across the river from the Savannah Convention Center.</p>
+      <p>As evening falls across the grand windows overlooking our iconic neighbor The Marshall House, The Room becomes your exclusive venue, whether you are hosting a flowing cocktail reception or a multi-course dinner.</p>
+      <ul class="space-list">
+        <li>Seamless AV integration and dedicated high-speed Wi-Fi</li>
+        <li>Integrated audio and video system with personalized playlist capabilities</li>
+        <li>Tables, chairs, premium cutlery, plate ware and glassware included</li>
+        <li>Choice of black or white linens, votives and ambient room lighting</li>
+        <li>Dedicated Event Curator, culinary team and service staff on every booking</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EVENT FORMATS -->
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Event Formats</p>
+      <h2>Five ways to gather in The Room</h2>
+      <p>Each format is built around the same kitchen and cellar: an Elevated Southern menu rooted in scratch-made, French-influenced techniques, paired with selections from our Wine Spectator Award-winning cellar. Rates below are as published by the restaurant and exclude tax, service, alcohol and booking fee.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal-card">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1200&auto=format&fit=crop" alt="Guests gathered around one long dinner table" loading="lazy">
+        <div class="card-body">
+          <p class="tag">One Grand Table</p>
+          <h3>The Common Table</h3>
+          <p>An intimate gathering for groups who want to dine together at a single, grand table. Guests order directly from the Dinner Menu, so everyone eats what they love. Chef's Tasting Menu excluded.</p>
+          <ul>
+            <li><span>Capacity</span><span>16 to 24 guests</span></li>
+            <li><span>Duration</span><span>3 hours</span></li>
+            <li><span>Includes</span><span>Exclusive room access, dedicated service team</span></li>
+          </ul>
+          <p class="price">Food and beverage minimum<small>Ask the events team for a seasonal quote</small></p>
+        </div>
+      </article>
+
+      <article class="card reveal-card">
+        <img src="https://images.unsplash.com/photo-1466978913421-501180b1ec31?q=80&w=1200&auto=format&fit=crop" alt="A formally set dinner table in warm light" loading="lazy">
+        <div class="card-body">
+          <p class="tag">Rehearsal Dinners · Corporate Boards</p>
+          <h3>The Signature Dinner</h3>
+          <p>A formal, curated dining experience with a pre-selected three-course menu of appetizer, entree and sides, and dessert. A favourite for rehearsal dinners and corporate boards.</p>
+          <ul>
+            <li><span>Capacity</span><span>10 to 32 guests</span></li>
+            <li><span>Duration</span><span>Up to 5 hours</span></li>
+            <li><span>Includes</span><span>Full bar setup, lounge access, Event Curator, private server and bartender</span></li>
+          </ul>
+          <p class="price">From $95 per person<small>As published on commonrestaurant.com</small></p>
+        </div>
+      </article>
+
+      <article class="card reveal-card">
+        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=1200&auto=format&fit=crop" alt="Plated fine dining course served at the table" loading="lazy">
+        <div class="card-body">
+          <p class="tag">For Food and Wine Lovers</p>
+          <h3>The Exclusive Chef's Tasting</h3>
+          <p>An uncompromised multi-course culinary journey, far removed from the bustle of the main dining room, framed by the view of The Marshall House through our picture windows.</p>
+          <ul>
+            <li><span>Capacity</span><span>8 to 16 guests</span></li>
+            <li><span>Duration</span><span>Up to 5 hours</span></li>
+            <li><span>Includes</span><span>Dedicated culinary and service team, full bar setup, sommelier's Champagne welcome toast, butler passed amuse bouche</span></li>
+          </ul>
+          <p class="price">From $225 per person<small>As published on commonrestaurant.com</small></p>
+        </div>
+      </article>
+
+      <article class="card wide reveal-card">
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=1400&auto=format&fit=crop" alt="A generous shared spread being served to guests" loading="lazy">
+        <div class="card-body">
+          <p class="tag">Larger Celebrations · Receptions</p>
+          <h3>The Southern Feast</h3>
+          <p>Our most flexible format. The evening begins with cocktails and mingling, then moves to an elevated Southern spread of hors d'oeuvres, intermezzos, entrees and desserts.</p>
+          <ul>
+            <li><span>Capacity</span><span>25 to 60 guests</span></li>
+            <li><span>Duration</span><span>Up to 5 hours</span></li>
+            <li><span>Includes</span><span>Dedicated bartender and service staff, private menu consultation with our hospitality and culinary teams</span></li>
+          </ul>
+          <p class="price">From $105 per person<small>As published on commonrestaurant.com</small></p>
+        </div>
+      </article>
+
+      <article class="card wide reveal-card">
+        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1400&auto=format&fit=crop" alt="Cocktails being poured at a warm bar" loading="lazy">
+        <div class="card-body">
+          <p class="tag">Networking · Social Evenings</p>
+          <h3>The Broughton Social</h3>
+          <p>A high-energy cocktail reception designed for networking and socializing, with a flowing selection of our signature lite bites and grazing options.</p>
+          <ul>
+            <li><span>Capacity</span><span>25 to 80 guests</span></li>
+            <li><span>Duration</span><span>Up to 5 hours</span></li>
+            <li><span>Includes</span><span>Cocktail and mingling time with a dedicated bartender</span></li>
+          </ul>
+          <p class="price">From $55 per person<small>As published on commonrestaurant.com</small></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EVENING FLOW -->
+<section id="evening">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <p class="kicker">A Sample Evening</p>
+      <h2>How an evening in The Room flows</h2>
+      <p>Every format is shaped with our Event Curator, Leah Ralph. This is the shape of a typical Signature Dinner evening. Your own timings are set together when you enquire.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-step">
+        <span class="tl-dot"></span>
+        <p class="when">Step One</p>
+        <h3>Enquire and secure your date</h3>
+        <p>Send an enquiry with your date, guest count and the kind of evening you have in mind. Dates are secured once a credit card is placed on file and the preliminary contract is signed. Our calendar fills quickly, so early enquiries help.</p>
+      </div>
+      <div class="tl-step">
+        <span class="tl-dot"></span>
+        <p class="when">Step Two</p>
+        <h3>Plan the menu with the team</h3>
+        <p>Choose your format and shape the menu with our culinary team, from a three-course Signature Dinner to a full Chef's Tasting. Wine pairings are drawn from our award-winning cellar, and Trombone Bakery cakes and pastries can be made in-house for the occasion.</p>
+      </div>
+      <div class="tl-step">
+        <span class="tl-dot"></span>
+        <p class="when">Step Three</p>
+        <h3>Arrive to a room that is ready</h3>
+        <p>Tables, linens, votives and ambient lighting are set before your first guest arrives. The bar is staffed, the playlist is yours to personalize, and your dedicated service team runs the room.</p>
+      </div>
+      <div class="tl-step">
+        <span class="tl-dot"></span>
+        <p class="when">Step Four</p>
+        <h3>Dine as the light falls on Broughton</h3>
+        <p>Courses land in rhythm while the grand windows darken over The Marshall House. Up to five hours of exclusive access means the evening never feels rushed.</p>
+      </div>
+      <div class="tl-step">
+        <span class="tl-dot"></span>
+        <p class="when">Step Five</p>
+        <h3>Settle up at the end of the night</h3>
+        <p>The full balance of the event is due at the conclusion of the event. No chasing invoices afterwards, just a good night, finished properly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX BAND -->
+<div class="parallax">
+  <img class="parallax-img" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=2000&auto=format&fit=crop" alt="Moody restaurant bar in the evening" loading="lazy">
+  <div class="parallax-shade"></div>
+  <div class="parallax-copy">
+    <p class="kicker">The Kitchen and Cellar</p>
+    <h2>Southern classics, French technique, a cellar worth lingering over</h2>
+    <p>House-made pastas, a generous cold bar and Trombone Bakery desserts come from our scratch kitchen, led by Executive Chef Sean Freeman. Wine Director Shawn Crowley and his team keep more than 30 wines by the glass, rotating with the season.</p>
+  </div>
+</div>
+
+<!-- MENUS NOTE -->
+<section id="menus" class="menus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Menus</p>
+      <h2>Built with you, not picked off a shelf</h2>
+      <p>Private event menus are professionally curated for each group. Here is how the food and drink come together for an evening in The Room.</p>
+    </div>
+    <div class="menus-grid">
+      <div class="menu-note reveal">
+        <h3>Curated courses</h3>
+        <p>Formats range from ordering directly off the Dinner Menu at The Common Table, to a pre-selected three-course Signature Dinner, to the full multi-course Chef's Tasting led by Executive Chef Sean Freeman and our culinary team.</p>
+      </div>
+      <div class="menu-note reveal">
+        <h3>The cellar and the bar</h3>
+        <p>Menus are thoughtfully matched with wines from our Wine Spectator Award-winning cellar. Every booking can choose a full bar, split bar or cash bar, always with a private bartender.</p>
+      </div>
+      <div class="menu-note reveal">
+        <h3>Trombone Bakery</h3>
+        <p>Down the hallway to our wine cellar, Trombone Bakery makes all our breads, pastas and pastries in-house, including elegant cakes and pastries for private events. Ask the events team what the bakery can create for yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <p class="kicker">Questions</p>
+      <h2>Before you enquire</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">How many guests can The Room hold?<span class="chev">+</span></button>
+        <div class="faq-a"><p>It depends on the format. The Common Table seats 16 to 24 guests, the Signature Dinner 10 to 32, the Chef's Tasting 8 to 16, the Southern Feast 25 to 60 and the Broughton Social 25 to 80. The space sits above the main dining room and is exclusively yours for the evening.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">How do I secure a date?<span class="chev">+</span></button>
+        <div class="faq-a"><p>Dates are secured once a credit card is placed on file and the preliminary contract is signed. Our calendar fills quickly, especially for weddings and corporate events, so send your enquiry early and our Event Curator will check availability for your preferred date.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">What is included in a booking?<span class="chev">+</span></button>
+        <div class="faq-a"><p>Every booking includes a dedicated Event Curator, culinary team and service staff, tables, chairs, premium cutlery, plate ware and glassware, a choice of black or white linens with votives and ambient lighting, and an integrated audio and video system with personalized playlist capabilities. Custom decor packages are also available.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">What are the bar options?<span class="chev">+</span></button>
+        <div class="faq-a"><p>You can choose a full bar, a split bar or a cash bar, each with a private bartender. Wines are matched from our Wine Spectator Award-winning cellar, and our list offers more than 30 wines by the glass.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">What happens if our plans change?<span class="chev">+</span></button>
+        <div class="faq-a"><p>Cancellations made after securing the date carry a fee of 25 percent of the estimated total. Cancellations within two weeks of the event date carry a fee of 50 percent of the estimated total. Talk to the events team as early as you can and they will walk you through your options.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">When is payment due?<span class="chev">+</span></button>
+        <div class="faq-a"><p>The full balance of the event is due at the conclusion of the event. Published per person rates do not include tax, service, alcohol or booking fee.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Can I book a regular table instead?<span class="chev">+</span></button>
+        <div class="faq-a"><p>Yes. Regular tables at Common book online through the restaurant's main website. This page is dedicated to private events and group dining in The Room. The restaurant is open seven days a week, with brunch from 10am to 2pm, Prelude raw bar and bubbles from 2pm to 6pm, and dinner from 5pm to 10pm.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section id="enquire">
+  <div class="wrap enquiry-grid">
+    <div class="enquiry-copy reveal">
+      <p class="kicker">Start Your Event</p>
+      <h2>Tell us about your evening</h2>
+      <p>Every private event at Common starts with a conversation with our Event Curator. Send the form and it opens a prefilled email in your own mail app, addressed to Leah Ralph, ready for you to review and send. Prefer to talk first? Call the events line.</p>
+      <div class="contact-lines">
+        <p><b>Event Curator</b><br>Leah Ralph</p>
+        <p><b>Email</b><br><a href="mailto:eventcurator@commonrestaurant.com">eventcurator@commonrestaurant.com</a></p>
+        <p><b>Events phone</b><br><a href="tel:+19128566768">912-856-6768</a></p>
+        <p><b>Visit</b><br>118 East Broughton St, Savannah, GA 31401</p>
+      </div>
+    </div>
+    <form id="enquiryForm" class="reveal">
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" required placeholder="e.g. Jordan Ellis">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-type">Event type</label>
+          <select id="f-type" name="type" required>
+            <option value="">Choose a format</option>
+            <option>The Common Table (16 to 24 guests)</option>
+            <option>The Signature Dinner (10 to 32 guests)</option>
+            <option>The Exclusive Chef's Tasting (8 to 16 guests)</option>
+            <option>The Southern Feast (25 to 60 guests)</option>
+            <option>The Broughton Social (25 to 80 guests)</option>
+            <option>Not sure yet, advise me</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-guests">Guest count</label>
+          <input id="f-guests" name="guests" type="number" min="1" max="200" required placeholder="e.g. 28">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-date">Preferred date</label>
+          <input id="f-date" name="date" type="date" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone (optional)</label>
+          <input id="f-phone" name="phone" type="tel" placeholder="So Leah can call you back">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-notes">Anything we should know?</label>
+        <textarea id="f-notes" name="notes" placeholder="Occasion, timings, dietary notes, decor ideas..."></textarea>
+      </div>
+      <button class="btn" type="submit" style="width:100%;justify-content:center">Open My Enquiry Email</button>
+      <p class="form-note">Submitting opens your email app with the enquiry addressed to eventcurator@commonrestaurant.com. Nothing is sent until you press send there. For anything unpublished here, ask the events team and they will confirm.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Common Restaurant</h4>
+        <p>Elevated Southern dining in Savannah's Historic District. Lowcountry cuisine, house-made pastas, a generous cold bar and Trombone Bakery desserts, in an intimate, sophisticated bohemian setting.</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <div class="foot-list">
+          <p>Open 7 days a week</p>
+          <p>Brunch: 10am to 2pm</p>
+          <p>Prelude, raw bar and bubbles: 2pm to 6pm</p>
+          <p>Dinner: 5pm to 10pm</p>
+        </div>
+      </div>
+      <div>
+        <h4>Private Events</h4>
+        <div class="foot-list">
+          <p>Leah Ralph, Event Curator</p>
+          <a href="mailto:eventcurator@commonrestaurant.com">eventcurator@commonrestaurant.com</a>
+          <a href="tel:+19128566768">912-856-6768</a>
+          <p>118 East Broughton St, Savannah, GA 31401</p>
+          <p>Restaurant front desk: (912) 777-3742</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>Sample website built by Villesage</span>
+      <span>Concept sample for illustration. Details as published on commonrestaurant.com.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-mail" href="mailto:eventcurator@commonrestaurant.com?subject=Private%20event%20enquiry%20for%20The%20Room%20at%20Common" aria-label="Email the events team">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Mobile menu */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ menu.classList.remove("open"); });
+  });
+
+  /* Duplicate marquee content for a seamless loop */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* FAQ accordion with sliding answers */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    q.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".faq-a").style.maxHeight = "0px";
+        other.querySelector(".faq-q").setAttribute("aria-expanded","false");
+      });
+      if(!isOpen){
+        item.classList.add("open");
+        a.style.maxHeight = reduced ? "none" : a.scrollHeight + "px";
+        q.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+
+  /* Enquiry form opens a prefilled email */
+  document.getElementById("enquiryForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var type = document.getElementById("f-type").value;
+    var guests = document.getElementById("f-guests").value;
+    var date = document.getElementById("f-date").value;
+    var phone = document.getElementById("f-phone").value.trim();
+    var notes = document.getElementById("f-notes").value.trim();
+    var subject = "Private event enquiry: " + type + " on " + date;
+    var lines = [
+      "Hello Leah,",
+      "",
+      "I would like to enquire about a private event in The Room at Common.",
+      "",
+      "Name: " + name,
+      "Event type: " + type,
+      "Preferred date: " + date,
+      "Guest count: " + guests
+    ];
+    if(phone) lines.push("Phone: " + phone);
+    if(notes) lines.push("", "Notes: " + notes);
+    lines.push("", "Please let me know availability and next steps.", "", "Thank you, " + name);
+    window.location.href = "mailto:eventcurator@commonrestaurant.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  });
+
+  /* Motion: only when GSAP loaded and motion is welcome */
+  if(reduced || !window.gsap){ return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Hero entrance timeline. Initial states set here in JS only. */
+  gsap.set(".hero-img", {scale:1.14, clipPath:"inset(6% 6% 6% 6%)"});
+  gsap.set(".hero-kicker", {opacity:0, y:18});
+  gsap.set(".hero-line > span", {yPercent:110});
+  gsap.set(".hero-lede", {opacity:0, y:24});
+  gsap.set(".hero-actions", {opacity:0, y:24});
+  gsap.set(".hero-fact", {opacity:0, y:26});
+
+  var tl = gsap.timeline({defaults:{ease:"power3.out"}});
+  tl.to(".hero-img", {scale:1, clipPath:"inset(0% 0% 0% 0%)", duration:1.5, ease:"power2.out"}, 0)
+    .to(".hero-kicker", {opacity:1, y:0, duration:.7}, .25)
+    .to(".hero-line > span", {yPercent:0, duration:1, stagger:.14}, .4)
+    .to(".hero-lede", {opacity:1, y:0, duration:.8}, .95)
+    .to(".hero-actions", {opacity:1, y:0, duration:.8}, 1.1)
+    .to(".hero-fact", {opacity:1, y:0, duration:.7, stagger:.1}, 1.25);
+
+  /* Batch reveals for cards */
+  gsap.set(".reveal-card", {opacity:0, y:44});
+  ScrollTrigger.batch(".reveal-card", {
+    start: "top 88%",
+    onEnter: function(batch){
+      gsap.to(batch, {opacity:1, y:0, duration:.9, stagger:0.1, ease:"power3.out", overwrite:true});
+    }
+  });
+
+  /* General reveals */
+  gsap.utils.toArray(".reveal").forEach(function(el){
+    gsap.fromTo(el, {opacity:0, y:44}, {
+      opacity:1, y:0, duration:.95, ease:"power3.out",
+      scrollTrigger:{trigger:el, start:"top 88%"}
+    });
+  });
+
+  /* Timeline steps draw in one by one */
+  gsap.utils.toArray(".tl-step").forEach(function(step, i){
+    gsap.fromTo(step, {opacity:0, x:-28}, {
+      opacity:1, x:0, duration:.8, ease:"power3.out", delay:i * 0.04,
+      scrollTrigger:{trigger:step, start:"top 86%"}
+    });
+    var dot = step.querySelector(".tl-dot");
+    gsap.fromTo(dot, {scale:0}, {
+      scale:1, duration:.5, ease:"back.out(2.2)",
+      scrollTrigger:{trigger:step, start:"top 86%"}
+    });
+  });
+
+  /* Parallax image with scrub */
+  gsap.to(".parallax-img", {
+    yPercent:16, ease:"none",
+    scrollTrigger:{trigger:".parallax", start:"top bottom", end:"bottom top", scrub:true}
+  });
+})();
+</script>
+</body>
+</html>
