@@ -3,650 +3,424 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Room at Common | Private Events in Savannah | Common Restaurant</title>
-<meta name="description" content="The Room at Common is a private event space above Broughton Street in Savannah, Georgia. One room, one long table, evenings for 8 to 80 guests, hosted by Event Curator Leah Ralph.">
-<meta property="og:title" content="The Room at Common | Private Events at Common Restaurant, Savannah">
-<meta property="og:description" content="A private event space above Broughton Street in a nationally registered historic building. Five event formats for 8 to 80 guests.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop">
+<title>The Room at Common · Private Events, Savannah</title>
+<meta name="description" content="The Room at Common is a private event space above Broughton Street in Savannah. Five formats for rehearsal dinners, celebrations and gatherings, planned with Event Curator Leah Ralph.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#17140f; --coal:#1e1a13; --panel:#26211a;
-  --line:rgba(232,201,138,.22);
-  --amber:#e0a83e; --amber2:#e8c98a;
-  --cream:#f3ead9; --muted:#b8ab93;
+  --ink:#171310;
+  --coal:#14100d;
+  --coal2:#1e1813;
+  --paper:#faf6ef;
+  --paper2:#f3ecdf;
+  --amber:#d9a441;
+  --amber-deep:#b07f24;
+  --line:rgba(23,19,16,0.14);
+  --muted:rgba(23,19,16,0.66);
+  --panel-w:34vw;
   --ease:cubic-bezier(0.22,1,0.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{background:var(--ink);color:var(--cream);font-family:'Inter',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--amber);color:var(--ink)}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
-a{color:var(--amber2)}
-h1,h2,h3,.serif{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;line-height:1.12}
-.label{font-size:11px;letter-spacing:0.26em;text-transform:uppercase;font-weight:600;color:var(--amber)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+a{color:inherit}
+.serif{font-family:'Libre Caslon Text',serif}
+.kicker{font-size:11px;letter-spacing:0.26em;text-transform:uppercase;font-weight:700;color:var(--amber-deep)}
 
-/* ---------- Preloader ---------- */
-#loader{position:fixed;inset:0;z-index:200;background:#100d09;color:var(--cream);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
-#loader .word{font-family:'Libre Caslon Text',serif;font-size:clamp(46px,9vw,104px);line-height:1;letter-spacing:0.01em}
-#loader .word em{font-style:italic;color:var(--amber2)}
-#loader .sub{font-size:11px;letter-spacing:0.34em;text-transform:uppercase;color:var(--muted);font-weight:600}
-#loader .bar{width:min(300px,60vw);height:1px;background:rgba(243,234,217,0.22);overflow:hidden}
-#loader .bar i{display:block;height:100%;width:0%;background:var(--amber)}
-#loader .pct{font-size:12px;letter-spacing:0.3em;font-weight:600;color:var(--muted)}
+/* ============ FIXED PANEL (left third, never scrolls) ============ */
+.panel{position:fixed;top:0;left:0;width:var(--panel-w);min-width:330px;height:100vh;height:100dvh;background:var(--coal);color:#f5efe4;display:flex;flex-direction:column;z-index:50}
+.panel-top{padding:30px 32px 20px}
+.panel .wordmark{font-family:'Libre Caslon Text',serif;font-size:42px;line-height:1;letter-spacing:0.01em}
+.panel .wordmark em{font-style:italic;color:var(--amber)}
+.panel .sub{margin-top:10px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;font-weight:600;color:rgba(245,239,228,0.62)}
+.panel-photo{position:relative;flex:1;min-height:180px;overflow:hidden;margin:8px 0 0}
+.panel-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s var(--ease)}
+.panel-photo img.on{opacity:1}
+.panel-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 32px 16px;background:linear-gradient(transparent,rgba(10,7,5,0.78));font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:rgba(245,239,228,0.9);z-index:2}
+.panel-info{padding:22px 32px 28px;display:flex;flex-direction:column;gap:14px}
+.panel-info .addr{font-size:14px;line-height:1.55;color:rgba(245,239,228,0.85)}
+.panel-info .curator{font-size:14px;line-height:1.55;color:rgba(245,239,228,0.85);border-top:1px solid rgba(245,239,228,0.16);padding-top:14px}
+.panel-info .curator b{color:#fff;font-weight:600}
+.panel-info .curator a{color:var(--amber);text-decoration:none}
+.panel-info .curator a:hover{text-decoration:underline}
+.panel-cta{display:inline-flex;justify-content:center;align-items:center;gap:10px;background:var(--amber);color:#171310;border:0;border-radius:100px;padding:15px 26px;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;transition:transform 150ms ease-out,background 0.3s}
+.panel-cta:hover{background:#e6b655}
+.panel-cta:active{transform:scale(0.96)}
+.panel .hours{font-size:12px;color:rgba(245,239,228,0.55);letter-spacing:0.06em;text-align:center}
 
-/* ---------- Nav ---------- */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,48px);background:linear-gradient(180deg,rgba(23,20,15,0.88),rgba(23,20,15,0));}
-nav .brand{font-family:'Libre Caslon Text',serif;font-size:24px;color:var(--cream);text-decoration:none}
-nav .brand span{color:var(--amber);font-style:italic}
-nav .links{display:flex;gap:32px;align-items:center}
-nav .links a{color:var(--cream);text-decoration:none;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;position:relative}
-nav .links a::after{content:"";position:absolute;left:0;bottom:-5px;width:100%;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:right;transition:transform 0.45s var(--ease)}
-nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
-nav .links a.cta{border:1px solid var(--line);padding:10px 20px;border-radius:100px}
-nav .links a.cta::after{display:none}
-.burger{display:none;background:none;border:0;cursor:pointer;padding:10px;z-index:110}
-.burger span{display:block;width:26px;height:2px;background:var(--cream);margin:6px 0;transition:.3s}
-.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;z-index:105;background:var(--coal);padding:96px 28px 28px;border-bottom:1px solid var(--line)}
-.mobile-menu.open{display:block}
-.mobile-menu a{display:block;color:var(--cream);text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(243,234,217,.08);font-family:'Libre Caslon Text',serif;font-size:1.3rem}
-@media(max-width:760px){nav .links{display:none}.burger{display:block}}
+/* ============ SCROLLING SIDE (right two-thirds) ============ */
+.main{margin-left:max(var(--panel-w),330px);padding:0 clamp(24px,4.5vw,72px)}
+.chapter{padding:clamp(56px,8vh,92px) 0;border-bottom:1px solid var(--line)}
+.chapter:last-of-type{border-bottom:0}
+html.js .rv{opacity:0;transform:translateY(16px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease)}
+html.js .rv.in{opacity:1;transform:none}
 
-/* ---------- Hero ---------- */
-.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:130px clamp(20px,4vw,48px) 70px;overflow:hidden}
-.ghost{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);font-family:'Libre Caslon Text',serif;font-weight:700;font-size:clamp(140px,29vw,420px);line-height:0.85;color:transparent;-webkit-text-stroke:1.5px rgba(224,168,62,0.20);white-space:nowrap;pointer-events:none;user-select:none;z-index:1}
-.hero-top{display:flex;justify-content:space-between;gap:16px;position:relative;z-index:3;flex-wrap:wrap}
-.hero h1{position:relative;z-index:3;font-size:clamp(50px,9vw,124px);line-height:1.02;max-width:13ch;margin-top:34px}
-.hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line>span{display:inline-block}
-.hero h1 em{font-style:italic;color:var(--amber2)}
-.hero-img{position:absolute;z-index:2;right:clamp(4vw,7vw,9vw);top:50%;width:clamp(230px,29vw,400px);aspect-ratio:3/4;object-fit:cover;border-radius:200px 200px 18px 18px;transform:translateY(-50%)}
-@media(max-width:760px){.hero-img{position:relative;right:auto;top:auto;transform:none;width:min(78vw,330px);margin:36px auto 0;order:3}}
-.hero-meta{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-top:54px}
-.hero-meta p{max-width:40ch;font-size:15.5px;line-height:1.6;color:rgba(243,234,217,0.78)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#1c1503;padding:16px 30px;border-radius:100px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;border:1px solid var(--amber);cursor:pointer;position:relative;overflow:hidden;transition:transform 150ms ease-out;text-decoration:none}
-.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .55s var(--ease)}
-.btn:hover::after{left:130%}
-.btn:active{transform:scale(0.96)}
-.btn.ghostb{background:transparent;color:var(--cream);border-color:rgba(243,234,217,.4)}
-.scroll-hint{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;font-weight:600;color:rgba(243,234,217,0.55)}
-.scroll-hint i{display:block;width:1px;height:44px;background:rgba(243,234,217,0.3);position:relative;overflow:hidden}
-.scroll-hint i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--amber);animation:drip 1.8s var(--ease) infinite}
-@keyframes drip{to{top:100%}}
+.opening{padding-top:clamp(64px,10vh,110px)}
+.opening h1{font-family:'Libre Caslon Text',serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.14;max-width:16ch;margin-top:18px}
+.opening h1 em{font-style:italic;color:var(--amber-deep)}
+.opening p{margin-top:24px;font-size:17px;line-height:1.7;color:var(--muted);max-width:56ch}
+.opening .facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:34px}
+.opening .facts div{font-size:13px;line-height:1.5}
+.opening .facts b{display:block;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber-deep);margin-bottom:3px}
 
-/* ---------- Marquee ---------- */
-.marquee{background:var(--coal);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;transform:rotate(-1.1deg) scale(1.02)}
-.marquee-track{display:flex;width:max-content;white-space:nowrap;font-family:'Libre Caslon Text',serif;font-size:clamp(20px,3vw,30px)}
-.marquee-track span{padding:0 26px}
-.marquee-track em{font-style:italic;color:var(--amber2)}
-.marquee:hover .marquee-track{animation-play-state:paused}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+.sec-head .no{font-family:'Libre Caslon Text',serif;font-style:italic;color:var(--amber-deep);font-size:20px}
+.sec-head h2{font-family:'Libre Caslon Text',serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.15}
+.sec-intro{font-size:16px;line-height:1.7;color:var(--muted);max-width:58ch;margin-bottom:40px}
 
-/* ---------- Evening (pinned story) ---------- */
-.evening{background:#252230;position:relative}
-.evening-pin{min-height:100svh;display:grid;grid-template-columns:1.05fr 0.95fr;align-items:center;gap:clamp(26px,5vw,76px);padding:110px clamp(20px,4vw,48px);max-width:1280px;margin:0 auto}
-@media(max-width:820px){.evening-pin{grid-template-columns:1fr;padding-top:96px}}
-.ev-count{font-size:12px;letter-spacing:0.26em;font-weight:700;text-transform:uppercase;color:var(--amber2);opacity:0.85}
-.ev-step h2{font-size:clamp(46px,7.6vw,96px);line-height:1.0;margin:16px 0 18px}
-.ev-step h2 em{font-style:italic;color:var(--amber2)}
-.ev-step p{max-width:40ch;font-size:16.5px;line-height:1.65;color:rgba(243,234,217,0.8)}
-.ev-time{font-family:'Libre Caslon Text',serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);color:var(--amber);margin-bottom:6px}
-.ev-visual{position:relative;aspect-ratio:4/5;max-height:74vh;width:100%}
-.ev-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px;opacity:0}
-.ev-visual img:first-child{opacity:1}
-.ev-progress{display:flex;gap:8px;margin-top:34px}
-.ev-progress i{width:44px;height:2px;background:rgba(243,234,217,0.25);display:block}
-.ev-progress i.on{background:var(--amber)}
-.anim .ev-stack{position:relative;min-height:340px}
-.anim .ev-step{position:absolute;inset:0;opacity:0;pointer-events:none}
-.anim .ev-step:first-child{opacity:1;position:relative}
-@media(max-width:820px){.anim .ev-stack{min-height:300px}}
+/* Format chapters */
+.format{padding:34px 0;border-top:1px solid var(--line)}
+.format:first-of-type{border-top:0;padding-top:6px}
+.format .f-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.format h3{font-family:'Libre Caslon Text',serif;font-weight:400;font-size:clamp(26px,2.8vw,36px)}
+.format .f-price{font-family:'Libre Caslon Text',serif;font-size:20px;color:var(--amber-deep);white-space:nowrap}
+.format .f-price small{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.format .f-meta{margin-top:8px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.format p{margin-top:14px;font-size:15.5px;line-height:1.7;color:var(--muted);max-width:60ch}
+.format .f-book{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px}
+.stepper{display:inline-flex;align-items:center;border:1px solid rgba(23,19,16,0.28);border-radius:100px;overflow:hidden;background:#fff}
+.stepper button{width:40px;height:42px;border:0;background:transparent;font-size:19px;cursor:pointer;color:var(--ink);font-family:'Inter',sans-serif}
+.stepper button:active{transform:scale(0.88)}
+.stepper .qv{min-width:64px;text-align:center;font-weight:600;font-size:14px}
+.stepper .qv small{display:block;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.format .f-est{font-size:15px}
+.format .f-est b{font-family:'Libre Caslon Text',serif;font-size:21px;font-weight:700}
+.format .f-est span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.enq-btn{background:var(--ink);color:var(--paper);border:0;border-radius:100px;padding:13px 24px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:transform 150ms ease-out,background 0.3s}
+.enq-btn:hover{background:var(--coal2)}
+.enq-btn:active{transform:scale(0.96)}
+.fineprint{margin-top:26px;font-size:13px;line-height:1.6;color:var(--muted)}
 
-/* ---------- Formats / booking ---------- */
-.formats{padding:clamp(100px,13vw,160px) 0 clamp(90px,11vw,130px);background:var(--ink)}
-.formats h2{font-size:clamp(40px,6.6vw,84px);line-height:1.05;max-width:16ch;margin-top:16px}
-.formats h2 em{font-style:italic;color:var(--amber2)}
-.formats .sub{margin-top:16px;font-size:16px;line-height:1.65;color:rgba(243,234,217,0.75);max-width:56ch}
-.fmt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:clamp(40px,5vw,60px)}
-@media(max-width:820px){.fmt-grid{grid-template-columns:1fr}}
-.fmt{background:var(--coal);border:1px solid var(--line);border-radius:22px;padding:28px 28px 24px;cursor:pointer;transition:transform 0.35s var(--ease),border-color 0.3s,background 0.3s;text-align:left;color:var(--cream);font-family:'Inter',sans-serif;width:100%}
-.fmt:hover{transform:translateY(-4px)}
-.fmt.selected{border-color:var(--amber);background:var(--panel)}
-.fmt .f-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.fmt h3{font-size:clamp(24px,3vw,32px)}
-.fmt .f-price{font-family:'Libre Caslon Text',serif;font-size:22px;color:var(--amber2);white-space:nowrap}
-.fmt .f-price small{display:block;font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:2px}
-.fmt p{font-size:14.5px;line-height:1.6;color:rgba(243,234,217,0.72);margin-top:10px}
-.fmt .f-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.fmt .f-meta span{border:1px solid var(--line);border-radius:100px;padding:6px 14px;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;color:var(--amber2)}
-.fmt .f-pick{margin-top:18px;font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.fmt.selected .f-pick{color:var(--amber)}
-.rates-note{margin-top:22px;font-size:13.5px;color:var(--muted)}
+/* Evening flow: simple vertical list */
+.flow{list-style:none}
+.flow li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.flow li:first-child{border-top:0}
+.flow .t{font-family:'Libre Caslon Text',serif;font-style:italic;font-size:19px;color:var(--amber-deep)}
+.flow h4{font-size:16px;font-weight:600;margin-bottom:5px}
+.flow p{font-size:15px;line-height:1.65;color:var(--muted);max-width:56ch}
 
-/* booking bar */
-#bookbar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);z-index:120;background:#0f0c08;border:1px solid var(--line);color:var(--cream);border-radius:100px;padding:10px 10px 10px 26px;display:flex;align-items:center;gap:18px;box-shadow:0 24px 50px -18px rgba(0,0,0,0.7);max-width:calc(100vw - 28px);flex-wrap:nowrap}
-#bookbar .b-info{font-size:13.5px;white-space:nowrap;line-height:1.35}
-#bookbar .b-info b{font-family:'Libre Caslon Text',serif;font-size:18px;font-weight:400;display:block}
-#bookbar .b-info .est{color:var(--amber2)}
-.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:100px;overflow:hidden;flex:none}
-.stepper button{width:36px;height:38px;border:0;background:transparent;font-size:17px;cursor:pointer;color:var(--cream)}
-.stepper button:active{transform:scale(0.9)}
-.stepper .qv{min-width:30px;text-align:center;font-weight:700;font-size:14px}
-.stepper .qv small{display:block;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
-#bookbar .enquire{background:var(--amber);color:#1c1503;border:0;padding:13px 24px;border-radius:100px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;cursor:pointer;flex:none}
-#bookbar .enquire:active{transform:scale(0.96)}
-@media(max-width:640px){#bookbar{gap:10px;padding-left:18px}#bookbar .b-info b{font-size:15px}#bookbar .b-info{font-size:12px}}
+/* Details and terms */
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:8px 44px}
+@media(max-width:640px){.terms{grid-template-columns:1fr}.flow li{grid-template-columns:84px 1fr}}
+.terms div{padding:13px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
+.terms b{display:block;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber-deep);margin-bottom:4px;font-weight:700}
+.terms span{color:var(--muted)}
 
-/* enquiry sheet */
-#overlay{position:fixed;inset:0;z-index:150;background:rgba(10,8,5,0.62);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
-#overlay.open{display:flex}
-.sheet{background:var(--cream);color:var(--ink);width:min(580px,100%);max-height:92svh;overflow:auto;border-radius:28px 28px 0 0;padding:34px clamp(22px,5vw,40px) 40px}
-.sheet h3{font-size:32px}
-.sheet .s-sub{font-size:14px;opacity:0.7;margin-top:6px;line-height:1.55}
-#summaryList{margin:22px 0 0;border-top:1px solid rgba(23,20,15,0.14)}
-#summaryList .s-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(23,20,15,0.1);font-size:15px}
-#summaryList .s-row span{opacity:0.62;font-size:13px;display:block}
-.s-total{display:flex;justify-content:space-between;font-family:'Libre Caslon Text',serif;font-size:23px;padding:14px 0 4px}
-.s-total small{display:block;font-family:'Inter',sans-serif;font-size:11.5px;color:#7a6c52}
-.sheet label{display:block;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;margin:18px 0 8px;opacity:0.7}
-.sheet input,.sheet textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(23,20,15,0.22);background:#fff;font-family:'Inter',sans-serif;font-size:15px;color:var(--ink)}
-.sheet .place{width:100%;margin-top:26px;background:var(--amber);color:#1c1503;border:0;padding:17px;border-radius:100px;font-size:13px;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;cursor:pointer}
-.sheet .place:active{transform:scale(0.97)}
-.sheet .cancel{width:100%;margin-top:10px;background:transparent;border:0;padding:10px;font-size:13px;font-weight:600;cursor:pointer;opacity:0.6;color:var(--ink)}
-#confirmBox{display:none;text-align:center;padding:16px 0 4px}
-#confirmBox .tick{width:70px;height:70px;border-radius:50%;background:var(--amber);color:#1c1503;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 18px}
-#confirmBox h4{font-family:'Libre Caslon Text',serif;font-size:29px}
-#confirmBox p{font-size:15px;line-height:1.6;opacity:0.78;margin-top:10px}
-#confirmBox .ref{font-weight:700;letter-spacing:0.12em}
+/* FAQ */
+.faq-item{border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;text-align:left;padding:20px 34px 20px 0;font-family:'Libre Caslon Text',serif;font-size:19px;cursor:pointer;position:relative;color:var(--ink)}
+.faq-q::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--amber-deep);transition:transform 0.35s var(--ease)}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.45s var(--ease)}
+.faq-a p{padding:0 0 22px;font-size:15px;line-height:1.7;color:var(--muted);max-width:58ch}
 
-/* ---------- The Room details ---------- */
-.room{padding:clamp(100px,13vw,150px) 0;background:var(--coal);border-top:1px solid var(--line)}
-.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,72px);align-items:start}
-@media(max-width:820px){.room-grid{grid-template-columns:1fr}}
-.room h2{font-size:clamp(36px,5.6vw,68px);line-height:1.08;margin-top:16px}
-.room h2 em{font-style:italic;color:var(--amber2)}
-.room p{font-size:16px;line-height:1.7;color:rgba(243,234,217,0.78);max-width:48ch}
-.room p+p{margin-top:16px}
-.room img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:clamp(46px,6vw,70px);border-top:1px solid var(--line);padding-top:32px}
-@media(max-width:820px){.facts{grid-template-columns:1fr}}
-.facts .cap{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;color:var(--amber);margin-bottom:8px}
-.facts .val{font-size:15.5px;line-height:1.6;color:rgba(243,234,217,0.85)}
+/* Enquiry form */
+.enquiry{background:var(--coal);color:#f5efe4;border-radius:26px;padding:clamp(30px,4.5vw,52px);margin:clamp(56px,8vh,92px) 0}
+.enquiry h2{font-family:'Libre Caslon Text',serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.2}
+.enquiry h2 em{font-style:italic;color:var(--amber)}
+.enquiry .e-sub{margin-top:12px;font-size:15px;line-height:1.65;color:rgba(245,239,228,0.7);max-width:52ch}
+.e-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+@media(max-width:640px){.e-grid{grid-template-columns:1fr}}
+.e-grid .full{grid-column:1/-1}
+.enquiry label{display:block;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:rgba(245,239,228,0.6);margin-bottom:8px}
+.enquiry input,.enquiry select,.enquiry textarea{width:100%;padding:14px 16px;border-radius:13px;border:1px solid rgba(245,239,228,0.25);background:rgba(245,239,228,0.06);color:#f5efe4;font-family:'Inter',sans-serif;font-size:15px}
+.enquiry select option{color:#171310}
+.enquiry textarea{resize:vertical}
+.e-est{margin-top:20px;font-size:15px;color:rgba(245,239,228,0.85)}
+.e-est b{font-family:'Libre Caslon Text',serif;font-size:22px;color:var(--amber)}
+.place-btn{width:100%;margin-top:22px;background:var(--amber);color:#171310;border:0;padding:17px;border-radius:100px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:transform 150ms ease-out,background 0.3s}
+.place-btn:hover{background:#e6b655}
+.place-btn:active{transform:scale(0.97)}
+#confirmBox{display:none;text-align:center;padding:14px 0 4px}
+#confirmBox .tick{width:64px;height:64px;border-radius:50%;background:var(--amber);color:#171310;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px}
+#confirmBox h3{font-family:'Libre Caslon Text',serif;font-weight:400;font-size:30px}
+#confirmBox p{margin-top:10px;font-size:15px;line-height:1.65;color:rgba(245,239,228,0.75)}
+#confirmBox .ref{font-weight:700;letter-spacing:0.12em;color:var(--amber)}
 
-/* ---------- FAQ ---------- */
-.faq{padding:clamp(100px,13vw,150px) 0}
-.faq h2{font-size:clamp(36px,5.6vw,68px);margin-top:16px}
-.faq h2 em{font-style:italic;color:var(--amber2)}
-.faq-list{margin-top:40px;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:24px 4px;font-family:'Libre Caslon Text',serif;font-size:clamp(19px,2.6vw,24px);display:flex;justify-content:space-between;align-items:center;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:'Inter',sans-serif;color:var(--amber);font-size:26px;flex:none}
-.faq details[open ] summary::after{content:"–"}
-.faq .a{overflow:hidden}
-.faq .a p{padding:0 4px 26px;font-size:15.5px;line-height:1.7;color:rgba(243,234,217,0.75);max-width:62ch}
+footer.foot{padding:34px 0 46px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer.foot .credit{letter-spacing:0.1em;text-transform:uppercase;font-size:11px;font-weight:600}
 
-/* ---------- Footer ---------- */
-footer{background:#100d09;padding:clamp(80px,11vw,120px) clamp(20px,4vw,48px) 0;border-top:1px solid var(--line)}
-footer h2{font-size:clamp(38px,6.4vw,80px);line-height:1.05;max-width:15ch}
-footer h2 em{font-style:italic;color:var(--amber2)}
-.foot-row{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-top:48px;padding-bottom:64px}
-.foot-row .cell{min-width:200px}
-.foot-row .cap{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;color:var(--amber);opacity:0.8;margin-bottom:10px}
-.foot-row .val{font-size:16px;line-height:1.6;color:rgba(243,234,217,0.85)}
-.big-word{font-family:'Libre Caslon Text',serif;font-weight:700;font-size:clamp(74px,17.5vw,270px);line-height:0.82;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(232,201,138,0.32);user-select:none;padding-bottom:24px}
-.credit{text-align:center;padding:0 20px 30px;font-size:12px;letter-spacing:0.12em;color:rgba(243,234,217,0.45)}
+/* Mobile: panel becomes a top header */
+@media(max-width:900px){
+  .panel{position:relative;width:100%;min-width:0;height:auto}
+  .panel-photo{height:230px;flex:none}
+  .main{margin-left:0}
+  html{scroll-behavior:smooth}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  html.js .rv{opacity:1;transform:none;transition:none}
+  .panel-photo img{transition:none}
+  .faq-a{transition:none}
+  *{transition-duration:0.01ms!important}
+}
 </style>
 </head>
 <body>
 
-<div id="loader" aria-hidden="true">
-  <div class="word">com<em>mon</em></div>
-  <div class="sub">The Room · Private Events</div>
-  <div class="bar"><i id="loadbar"></i></div>
-  <div class="pct"><span id="loadpct">0</span>%</div>
-</div>
-
-<nav>
-  <a class="brand" href="#">com<span>mon</span></a>
-  <div class="links">
-    <a href="#evening">The Evening</a>
-    <a href="#formats">Formats</a>
-    <a href="#room">The Room</a>
-    <a href="#faq">FAQ</a>
-    <a class="cta" href="#formats">Plan an event</a>
+<!-- ================= FIXED PANEL ================= -->
+<aside class="panel">
+  <div class="panel-top">
+    <div class="wordmark">Com<em>mon</em></div>
+    <div class="sub">The Room at Common · Private Events</div>
   </div>
-  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#evening">The Evening</a>
-  <a href="#formats">Formats</a>
-  <a href="#room">The Room</a>
-  <a href="#faq">FAQ</a>
-</div>
-
-<header class="hero">
-  <div class="ghost" aria-hidden="true">SUPPER</div>
-  <div class="hero-top">
-    <span class="label">The Room at Common · Savannah</span>
-    <span class="label">Private events, 8 to 80 guests</span>
+  <div class="panel-photo" id="panelPhoto">
+    <img class="on" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&q=70" alt="The dining room at Common in the evening">
+    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1000&q=70" alt="A long table set for a private celebration">
+    <div class="cap">Above Broughton Street, Savannah</div>
   </div>
-  <h1>
-    <span class="line"><span>One room.</span></span>
-    <span class="line"><span>One <em>long</em> table.</span></span>
-  </h1>
-  <img class="hero-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=900&auto=format&fit=crop" alt="A plated dinner at Common Restaurant">
-  <div class="hero-meta">
-    <p>A private room above the dining room on Broughton Street, in a nationally registered historic building. Rehearsal dinners, company evenings and gatherings that deserve a table of their own.</p>
-    <a class="btn" href="#formats">See the formats</a>
-    <span class="scroll-hint"><i></i>Scroll</span>
+  <div class="panel-info">
+    <div class="addr">The Room at Common<br>118 East Broughton St<br>Savannah, GA 31401</div>
+    <div class="curator">Private events are planned by<br><b>Leah Ralph</b>, Event Curator<br><a href="mailto:eventcurator@commonrestaurant.com">eventcurator@commonrestaurant.com</a><br>912-856-6768</div>
+    <a class="panel-cta" href="#enquire">Start an enquiry</a>
+    <div class="hours">Brunch 10 to 2 · Prelude raw bar 2 to 6 · Dinner 5 to 10</div>
   </div>
-</header>
+</aside>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="mtrack">
-    <span>The Common Table</span><span>·</span>
-    <span><em>Signature Dinner</em></span><span>·</span>
-    <span>Chef's Tasting</span><span>·</span>
-    <span><em>Southern Feast</em></span><span>·</span>
-    <span>Broughton Social</span><span>·</span>
-  </div>
-</div>
+<!-- ================= SCROLLING SIDE ================= -->
+<div class="main">
 
-<section class="evening" id="evening">
-  <div class="evening-pin" id="eveningPin">
-    <div>
-      <span class="label">The evening, unfolding</span>
-      <div class="ev-stack" id="evStack" style="margin-top:26px">
-        <article class="ev-step">
-          <div class="ev-time">5:30 in the evening</div>
-          <h2>Guests <em>arrive</em></h2>
-          <p>Up the stairs from Broughton Street and into the room above the dining room. Coats taken, first drinks in hand, the city still lit outside the windows.</p>
-        </article>
-        <article class="ev-step">
-          <div class="ev-time">6:15</div>
-          <h2>The first <em>pour</em></h2>
-          <p>Wine Director Shawn Crowley opens the evening from a Wine Spectator Award winning cellar, with more than 30 wines by the glass to draw from.</p>
-        </article>
-        <article class="ev-step">
-          <div class="ev-time">7:30</div>
-          <h2>The <em>feast</em></h2>
-          <p>Executive Chef Sean Freeman's kitchen sends up course after course, with breads, pastas and pastries from Trombone Bakery, made in house.</p>
-        </article>
-        <article class="ev-step">
-          <div class="ev-time">10:00</div>
-          <h2>The last <em>toast</em></h2>
-          <p>One final glass raised at the long table, then down the stairs and out onto Broughton Street. The room keeps the rest of the night to itself.</p>
-        </article>
-      </div>
-      <div class="ev-progress" id="evProgress"><i class="on"></i><i></i><i></i><i></i></div>
+  <section class="chapter opening">
+    <span class="kicker rv">Private events at Common</span>
+    <h1 class="rv">One room, above the street, <em>set for your people.</em></h1>
+    <p class="rv">The Room at Common sits above the main dining room on Broughton Street, in a nationally registered historic building overlooking The Marshall House. It is where Savannah holds its rehearsal dinners, its post-convention evenings and its smaller, better celebrations. Everything starts with a conversation with our events team, and this page is the easy way to start it.</p>
+    <div class="facts rv">
+      <div><b>The room</b>Private space, AV and Wi-Fi</div>
+      <div><b>The kitchen</b>Chef Sean Freeman</div>
+      <div><b>The cellar</b>Wine Spectator awarded</div>
+      <div><b>The bread</b>Trombone Bakery, in-house</div>
     </div>
-    <div class="ev-visual">
-      <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1000&auto=format&fit=crop" alt="Guests gathered around an event table">
-      <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1000&auto=format&fit=crop" alt="Drinks being poured at the bar">
-      <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=1000&auto=format&fit=crop" alt="A feast being served">
-      <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1000&auto=format&fit=crop" alt="The restaurant in the evening">
+  </section>
+
+  <section class="chapter" id="formats">
+    <div class="sec-head rv"><span class="no">01</span><h2>Five ways to take the room</h2></div>
+    <p class="sec-intro rv">Each format is a starting point. Set your guest count on any of them and the estimate updates from the published starting price, then send the enquiry and Leah will shape the evening with you.</p>
+    <div id="formatList"></div>
+    <p class="fineprint rv">Starting prices are per person and exclude tax, service, alcohol and the booking fee, exactly as published by the restaurant. The Common Table is set by a food and beverage minimum instead of a per person price.</p>
+  </section>
+
+  <section class="chapter">
+    <div class="sec-head rv"><span class="no">02</span><h2>How an evening runs</h2></div>
+    <p class="sec-intro rv">No surprises, no stage management. An event in The Room follows a simple shape.</p>
+    <ul class="flow">
+      <li class="rv"><span class="t">Arrival</span><div><h4>Guests come up to The Room</h4><p>Your guests are welcomed into the private space above the dining room, with the bar ready and the room set the way you agreed it.</p></div></li>
+      <li class="rv"><span class="t">First pour</span><div><h4>Drinks from a serious cellar</h4><p>Wine Director Shawn Crowley looks after a Wine Spectator awarded cellar, with more than 30 wines by the glass. A private bartender runs your bar, full, split or cash, as you choose.</p></div></li>
+      <li class="rv"><span class="t">The table</span><div><h4>Dinner from the Common kitchen</h4><p>Courses come from Chef Sean Freeman's kitchen, with breads, pastas, pastries and event cakes from Trombone Bakery, our in-house bakery.</p></div></li>
+      <li class="rv"><span class="t">Last toast</span><div><h4>The room stays yours</h4><p>Most formats run up to five hours. The balance is settled at the end of the evening, and the night closes when your time does.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <div class="sec-head rv"><span class="no">03</span><h2>Details and terms</h2></div>
+    <p class="sec-intro rv">The practical side, stated plainly, the same way the restaurant publishes it.</p>
+    <div class="terms">
+      <div class="rv"><b>Included</b><span>A dedicated Event Curator, culinary and service staff, rentals and linens, and a private bartender for your bar.</span></div>
+      <div class="rv"><b>Holding a date</b><span>Dates are secured with a card on file and a signed preliminary contract. The calendar fills quickly, so earlier is better.</span></div>
+      <div class="rv"><b>Cancellation</b><span>Cancellation fees run at 25 percent, rising to 50 percent within two weeks of the event.</span></div>
+      <div class="rv"><b>Payment</b><span>The balance is due at the conclusion of the event. Published rates exclude tax, service, alcohol and the booking fee.</span></div>
+      <div class="rv"><b>The space</b><span>AV integration and high-speed Wi-Fi are built in, and the events team runs the evening turnkey, start to finish.</span></div>
+      <div class="rv"><b>Finding us</b><span>118 East Broughton St, near the Savannah Convention Center. The restaurant's front desk is on (912) 777-3742.</span></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="formats" id="formats">
-  <div class="wrap">
-    <span class="label">Five ways to fill the room</span>
-    <h2>Choose your <em>format,</em> then your guests.</h2>
-    <p class="sub">Every format is hosted by our Event Curator, Leah Ralph, with the culinary and service team included. Pick a format, set your guest count, and the starting estimate updates as you go. Dates are secured with a card on file and a signed preliminary contract, and the calendar fills quickly, so early enquiries get the best of it.</p>
-    <div class="fmt-grid" id="fmtGrid"></div>
-    <p class="rates-note">Starting rates are per person, exactly as published by the restaurant. Rates exclude tax, service, alcohol and the booking fee. The balance is due at the conclusion of the event.</p>
-  </div>
-</section>
+  <section class="chapter">
+    <div class="sec-head rv"><span class="no">04</span><h2>Questions, answered</h2></div>
+    <div class="faq-item rv">
+      <button class="faq-q" type="button">How do we hold our date?</button>
+      <div class="faq-a"><p>Send the enquiry below and Leah Ralph will come back to you. A date is secured with a card on file and a signed preliminary contract. Because the calendar fills quickly, it is worth asking early, even if your plans are still rough.</p></div>
+    </div>
+    <div class="faq-item rv">
+      <button class="faq-q" type="button">What does the price cover?</button>
+      <div class="faq-a"><p>The per person starting price covers your format and its service. Rentals and linens are included, and your event has its own curator, culinary and service staff and a private bartender. Tax, service, alcohol and the booking fee sit on top of the published rate.</p></div>
+    </div>
+    <div class="faq-item rv">
+      <button class="faq-q" type="button">Can the menu be shaped around our group?</button>
+      <div class="faq-a"><p>Yes. The formats are starting points, and the kitchen builds from there. Event cakes, pastries and breads come from Trombone Bakery in-house, and the cellar team will match wines to your menu and your budget.</p></div>
+    </div>
+    <div class="faq-item rv">
+      <button class="faq-q" type="button">What if we need to cancel?</button>
+      <div class="faq-a"><p>Cancellation fees run at 25 percent, and 50 percent within two weeks of the event date. The balance of your event is due at the conclusion of the evening itself.</p></div>
+    </div>
+  </section>
 
-<div id="bookbar" aria-live="polite">
-  <span class="b-info"><b id="barFormat">Signature Dinner</b><span class="est" id="barEst">From $1,140</span></span>
-  <span class="stepper"><button type="button" id="gMinus" aria-label="Fewer guests">−</button><span class="qv"><span id="gVal">12</span><small>guests</small></span><button type="button" id="gPlus" aria-label="More guests">+</button></span>
-  <button class="enquire" id="enquireBtn" type="button">Enquire</button>
-</div>
-
-<div id="overlay" role="dialog" aria-modal="true">
-  <div class="sheet">
+  <section class="enquiry" id="enquire">
     <div id="formBox">
-      <h3>Your enquiry</h3>
-      <p class="s-sub">Check the details, add your name and date, and the enquiry opens in your email, addressed to Leah Ralph, our Event Curator.</p>
-      <div id="summaryList"></div>
-      <div class="s-total"><span>Estimate</span><span id="summaryTotal" style="text-align:right"></span></div>
-      <label for="custName">Your name</label>
-      <input id="custName" type="text" placeholder="e.g. Jordan Ellis" autocomplete="name">
-      <label for="custEmail">Your email</label>
-      <input id="custEmail" type="email" placeholder="e.g. jordan@example.com" autocomplete="email">
-      <label for="eventDate">Event date</label>
-      <input id="eventDate" type="date">
-      <label for="custNote">Anything Leah should know? (optional)</label>
-      <textarea id="custNote" rows="3" placeholder="The occasion, timings, dietary needs, a toast you are planning..."></textarea>
-      <button class="place" id="sendBtn" type="button">Send enquiry to the events team</button>
-      <button class="cancel" id="cancelBtn" type="button">Keep looking</button>
+      <h2>Tell Leah about <em>your evening.</em></h2>
+      <p class="e-sub">Four short fields and you are done. The enquiry opens as an email addressed to the events team, with everything filled in and a reference number attached.</p>
+      <div class="e-grid">
+        <div><label for="fName">Your name</label><input id="fName" type="text" placeholder="e.g. Jordan Ellis" autocomplete="name"></div>
+        <div><label for="fEmail">Your email</label><input id="fEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+        <div><label for="fFormat">Format</label><select id="fFormat"></select></div>
+        <div><label for="fDate">Event date</label><input id="fDate" type="date"></div>
+        <div><label for="fGuests">Guests</label><input id="fGuests" type="number" min="1" max="120" value="24"></div>
+        <div><label for="fPhone">Phone (optional)</label><input id="fPhone" type="tel" placeholder="Optional" autocomplete="tel"></div>
+        <div class="full"><label for="fNotes">Anything else? (optional)</label><textarea id="fNotes" rows="3" placeholder="The occasion, the feel of the evening, dietary notes, a rough budget..."></textarea></div>
+      </div>
+      <div class="e-est" id="formEst"></div>
+      <button class="place-btn" id="sendBtn" type="button">Send enquiry to the events team</button>
     </div>
     <div id="confirmBox">
       <div class="tick">✓</div>
-      <h4>Enquiry ready.</h4>
-      <p>Your enquiry <span class="ref" id="orderRef">CMN-0000</span> just opened in your email, addressed to Leah Ralph at the events team. Press send there, and she will come back to you about your date. You can also reach her directly on 912-856-6768.</p>
-      <button class="cancel" id="doneBtn" type="button">Done</button>
+      <h3>Your enquiry is ready to send.</h3>
+      <p>It just opened in your email app, addressed to Leah Ralph at the events team, with reference <span class="ref" id="refOut">CMN-0000</span>. Press send there and she will take it from that point.</p>
     </div>
-  </div>
+  </section>
+
+  <footer class="foot">
+    <span>The Room at Common · 118 East Broughton St, Savannah</span>
+    <span class="credit">Sample website built by Villesage</span>
+  </footer>
+
 </div>
 
-<section class="room" id="room">
-  <div class="wrap">
-    <div class="room-grid">
-      <div>
-        <span class="label">The Room</span>
-        <h2>Above Broughton Street, <em>apart</em> from everything.</h2>
-      </div>
-      <div>
-        <p>The Room at Common sits above the main dining room at 118 East Broughton Street, in a nationally registered historic building overlooking The Marshall House, near the Savannah Convention Center.</p>
-        <p>It comes with AV integration and high speed Wi-Fi, a private bartender for full, split or cash bar service, and rentals and linens included. A dedicated Event Curator runs the evening with the culinary and service staff, so the host gets to be a guest.</p>
-      </div>
-    </div>
-    <div class="room-grid" style="margin-top:clamp(40px,5vw,60px)">
-      <img id="roomImg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1100&auto=format&fit=crop" alt="Inside the restaurant">
-      <img src="https://images.unsplash.com/photo-1466978913421-501180b1ec31?q=80&w=1100&auto=format&fit=crop" alt="A set dinner table">
-    </div>
-    <div class="facts">
-      <div><div class="cap">The kitchen</div><div class="val">Executive Chef Sean Freeman. Trombone Bakery makes the breads, pastas, pastries and event cakes in house.</div></div>
-      <div><div class="cap">The cellar</div><div class="val">Wine Director Shawn Crowley. A Wine Spectator Award winning cellar, more than 30 wines by the glass.</div></div>
-      <div><div class="cap">The restaurant day</div><div class="val">Brunch 10am to 2pm. Prelude raw bar 2pm to 6pm. Dinner 5pm to 10pm, seven days a week.</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="faq" id="faq">
-  <div class="wrap">
-    <span class="label">Good to know</span>
-    <h2>Before you <em>enquire</em></h2>
-    <div class="faq-list">
-      <details><summary>How do we book The Room?</summary><div class="a"><p>Every event starts with our Event Curator, Leah Ralph. Send an enquiry from this page, email eventcurator@commonrestaurant.com, or call 912-856-6768. Dates are secured with a card on file and a signed preliminary contract, and the calendar fills quickly.</p></div></details>
-      <details><summary>How many guests can the room hold?</summary><div class="a"><p>Formats run from 8 guests at the Exclusive Chef's Tasting up to 80 at a Broughton Social. Each format lists its own guest range and duration above, and the estimate updates with your count.</p></div></details>
-      <details><summary>What do the starting rates cover?</summary><div class="a"><p>Starting rates are per person for the format itself. They exclude tax, service, alcohol and the booking fee, exactly as the restaurant publishes them. The balance is due at the conclusion of the event.</p></div></details>
-      <details><summary>What if we need to cancel?</summary><div class="a"><p>Cancellation fees apply on a sliding scale published by the restaurant, 25 percent, rising to 50 percent within two weeks of the event. Leah will walk you through the exact terms for your date before anything is signed.</p></div></details>
-      <details><summary>Who looks after the food and wine?</summary><div class="a"><p>Executive Chef Sean Freeman leads the kitchen, Wine Director Shawn Crowley looks after the cellar and the pours, and Trombone Bakery makes breads, pastas, pastries and event cakes in house.</p></div></details>
-    </div>
-  </div>
-</section>
-
-<footer id="visit">
-  <span class="label">Plan your evening</span>
-  <h2 style="margin-top:18px">The table is <em>waiting.</em></h2>
-  <div class="foot-row">
-    <div class="cell"><div class="cap">The Room at Common</div><div class="val">118 East Broughton St<br>Savannah, GA 31401</div></div>
-    <div class="cell"><div class="cap">Events</div><div class="val">Leah Ralph, Event Curator<br>eventcurator@commonrestaurant.com<br>912-856-6768</div></div>
-    <div class="cell"><div class="cap">The restaurant</div><div class="val">Brunch 10am to 2pm<br>Dinner 5pm to 10pm<br>Front desk (912) 777-3742</div></div>
-  </div>
-  <div class="big-word" aria-hidden="true">COMMON</div>
-  <div class="credit">Sample website built by Villesage</div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
 (function(){
+  document.documentElement.classList.add('js');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var loader = document.getElementById('loader');
-  var mtrack = document.getElementById('mtrack');
-  mtrack.innerHTML += mtrack.innerHTML;
 
-  /* Mobile menu works with or without animation */
-  var burger = document.getElementById('burger'), mm = document.getElementById('mobileMenu');
-  burger.addEventListener('click', function(){ mm.classList.toggle('open'); });
-  mm.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ mm.classList.remove('open'); }); });
-
-  if (!window.gsap || reduced) {
-    if (loader) loader.style.display = 'none';
-    document.querySelectorAll('.ev-step').forEach(function(s){ s.style.marginBottom = '44px'; });
-    return;
-  }
-  document.documentElement.classList.add('anim');
-  gsap.registerPlugin(ScrollTrigger);
-
-  var lenis = null;
-  if (window.Lenis) {
-    lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  }
-  /* Anchor links through Lenis */
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var id = a.getAttribute('href');
-      if (id.length > 1 && document.querySelector(id)) {
-        e.preventDefault();
-        if (lenis) lenis.scrollTo(id, { offset: -10 });
-        else document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
-  /* Preloader, then the hero timeline */
-  var heroTl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
-  heroTl.from('.hero-top .label', { y: 16, opacity: 0, duration: 0.5, stagger: 0.08 })
-    .from('.hero h1 .line > span', { yPercent: 115, duration: 0.9, stagger: 0.12 }, '-=0.2')
-    .fromTo('.hero-img', { clipPath: 'inset(100% 0 0 0 round 200px 200px 18px 18px)' }, { clipPath: 'inset(0% 0 0 0 round 200px 200px 18px 18px)', duration: 1.05, ease: 'power3.inOut' }, '-=0.55')
-    .from('.hero-meta > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.09 }, '-=0.5')
-    .from('.ghost', { opacity: 0, scale: 1.05, duration: 1.1 }, 0.2);
-
-  var pct = { v: 0 };
-  gsap.to(pct, { v: 100, duration: 1.1, ease: 'power2.inOut',
-    onUpdate: function(){
-      document.getElementById('loadpct').textContent = Math.round(pct.v);
-      document.getElementById('loadbar').style.width = pct.v + '%';
-    },
-    onComplete: function(){
-      gsap.to(loader, { yPercent: -100, duration: 0.85, ease: 'power4.inOut', delay: 0.15,
-        onStart: function(){ heroTl.play(); },
-        onComplete: function(){ loader.style.display = 'none'; } });
-    } });
-
-  gsap.to(mtrack, { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
-
-  gsap.to('.ghost', { yPercent: 20, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-  /* The evening, unfolding: pinned story, the room warms as the night goes on */
-  var stages = [
-    { bg: '#252230' },
-    { bg: '#2c2118' },
-    { bg: '#3a2410' },
-    { bg: '#201409' }
-  ];
-  var steps = gsap.utils.toArray('.ev-step');
-  var evImgs = gsap.utils.toArray('.ev-visual img');
-  var dots = gsap.utils.toArray('#evProgress i');
-  var current = 0;
-  function showStage(i){
-    if (i === current) return;
-    var prev = current; current = i;
-    gsap.to('.evening', { backgroundColor: stages[i].bg, duration: 0.8, ease: 'power2.out' });
-    gsap.to(steps[prev], { opacity: 0, y: -18, duration: 0.35, ease: 'power2.in' });
-    gsap.fromTo(steps[i], { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', delay: 0.15 });
-    evImgs.forEach(function(img, j){
-      gsap.to(img, { opacity: j === i ? 1 : 0, scale: j === i ? 1 : 1.05, duration: 0.8, ease: 'power2.out' });
-    });
-    dots.forEach(function(d, j){ d.classList.toggle('on', j === i); });
-  }
-  ScrollTrigger.create({
-    trigger: '.evening', start: 'top top', end: '+=220%', pin: true, scrub: true,
-    onUpdate: function(self){
-      showStage(Math.min(3, Math.floor(self.progress * 4)));
-    }
-  });
-
-  /* Reveals */
-  gsap.from('.formats h2, .formats .sub', { y: 40, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out',
-    scrollTrigger: { trigger: '.formats', start: 'top 74%' } });
-  gsap.from('.room h2', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
-    scrollTrigger: { trigger: '.room', start: 'top 74%' } });
-  gsap.fromTo('#roomImg', { yPercent: -5 }, { yPercent: 5, ease: 'none',
-    scrollTrigger: { trigger: '.room', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.faq h2', { y: 36, opacity: 0, duration: 0.75, ease: 'power3.out',
-    scrollTrigger: { trigger: '.faq', start: 'top 76%' } });
-  gsap.from('footer h2', { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out',
-    scrollTrigger: { trigger: 'footer', start: 'top 76%' } });
-  gsap.from('.big-word', { yPercent: 30, opacity: 0, duration: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: '.big-word', start: 'top 94%' } });
-})();
-</script>
-<script>
-(function(){
   var FORMATS = [
-    { id:'tasting', name:"Exclusive Chef's Tasting", min:8, max:16, hours:'Up to 5 hours', price:225,
-      desc:'The deepest version of the room. A sommelier Champagne toast, butler passed amuse bouche, and a tasting menu built for the table.' },
-    { id:'signature', name:'Signature Dinner', min:10, max:32, hours:'Up to 5 hours', price:95,
-      desc:'A three course seated dinner in the room above Broughton Street. The classic Common celebration.' },
-    { id:'feast', name:'Southern Feast', min:25, max:60, hours:'Up to 5 hours', price:105,
-      desc:'A generous Southern spread for bigger parties, served for the whole table to share.' },
-    { id:'social', name:'Broughton Social', min:25, max:80, hours:'Up to 5 hours', price:55,
-      desc:'A standing reception with drinks and passed plates. The room at its most relaxed.' },
-    { id:'table', name:'The Common Table', min:16, max:24, hours:'3 hours', price:null,
-      desc:'One long table, one seating, food and beverage minimum. The format this room was made for.' }
+    { id:'table', name:'Common Table', min:16, max:24, def:20, hours:'3 hours', price:null,
+      desc:'A shared table in The Room for a smaller celebration, set by a food and beverage minimum agreed with the events team instead of a per person price.' },
+    { id:'signature', name:'Signature Dinner', min:10, max:32, def:20, hours:'Up to 5 hours', price:95,
+      desc:'A seated dinner built around the Common kitchen, the classic way to use the room: courses at a proper pace, wine matched to the menu.' },
+    { id:'tasting', name:"Exclusive Chef's Tasting", min:8, max:16, def:12, hours:'Up to 5 hours', price:225,
+      desc:'The most intimate format. The kitchen\u2019s tasting menu for a small table, with a sommelier Champagne toast and butler passed amuse bouche.' },
+    { id:'feast', name:'Southern Feast', min:25, max:60, def:40, hours:'Up to 5 hours', price:105,
+      desc:'A generous family style spread for a bigger room of people, served to share and built to linger over.' },
+    { id:'social', name:'Broughton Social', min:25, max:80, def:50, hours:'Up to 5 hours', price:55,
+      desc:'A standing reception with drinks and passed plates, the room open and moving, for gatherings that are more party than dinner.' }
   ];
-  var selected = FORMATS[1]; /* Signature Dinner */
-  var guests = 12;
-  var grid = document.getElementById('fmtGrid');
-  var cards = {};
-
-  FORMATS.forEach(function(f){
-    var card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'fmt' + (f === selected ? ' selected' : '');
-    var priceHtml = f.price
-      ? '<div class="f-price">from $' + f.price + '<small>per person</small></div>'
-      : '<div class="f-price">Minimum<small>applies</small></div>';
-    card.innerHTML =
-      '<div class="f-top"><h3>' + f.name + '</h3>' + priceHtml + '</div>' +
-      '<p>' + f.desc + '</p>' +
-      '<div class="f-meta"><span>' + f.min + ' to ' + f.max + ' guests</span><span>' + f.hours + '</span></div>' +
-      '<div class="f-pick">' + (f === selected ? 'Selected' : 'Select this format') + '</div>';
-    card.addEventListener('click', function(){
-      selected = f;
-      guests = Math.min(f.max, Math.max(f.min, guests));
-      Object.keys(cards).forEach(function(k){
-        var on = cards[k].f === f;
-        cards[k].el.classList.toggle('selected', on);
-        cards[k].el.querySelector('.f-pick').textContent = on ? 'Selected' : 'Select this format';
-      });
-      renderBar(true);
-      if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gsap.fromTo(card, { scale: 0.985 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' });
-      }
-    });
-    cards[f.id] = { el: card, f: f };
-    grid.appendChild(card);
-  });
-
-  function estimate(){
-    if (!selected.price) return null;
-    return selected.price * guests;
-  }
   function money(n){ return '$' + n.toLocaleString('en-US'); }
 
-  var bar = document.getElementById('bookbar'), barShown = false;
-  function renderBar(bump){
-    document.getElementById('barFormat').textContent = selected.name;
-    document.getElementById('gVal').textContent = guests;
-    var est = estimate();
-    document.getElementById('barEst').textContent = est
-      ? 'From ' + money(est) + ' · ' + money(selected.price) + ' per guest'
-      : 'Minimum applies, ask the events team';
-    if (!barShown) {
-      barShown = true;
-      if (window.gsap) gsap.fromTo(bar, { xPercent: -50, yPercent: 160 }, { xPercent: -50, yPercent: 0, duration: 0.55, ease: 'back.out(1.4)' });
-      else bar.style.transform = 'translate(-50%, 0)';
-    } else if (bump && window.gsap) {
-      gsap.fromTo(bar, { scale: 1 }, { scale: 1.03, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.out' });
+  /* ---- Format chapters with steppers and live estimates ---- */
+  var list = document.getElementById('formatList');
+  var state = {};
+  FORMATS.forEach(function(f){
+    state[f.id] = f.def;
+    var el = document.createElement('article');
+    el.className = 'format rv';
+    var priceHtml = f.price
+      ? '<div class="f-price">from ' + money(f.price) + ' <small>per person</small></div>'
+      : '<div class="f-price"><small>Food and beverage minimum</small></div>';
+    el.innerHTML =
+      '<div class="f-top"><h3>' + f.name + '</h3>' + priceHtml + '</div>' +
+      '<div class="f-meta">' + f.min + ' to ' + f.max + ' guests · ' + f.hours + '</div>' +
+      '<p>' + f.desc + '</p>' +
+      '<div class="f-book">' +
+        '<span class="stepper"><button type="button" data-act="minus" aria-label="Fewer guests">−</button><span class="qv"><span class="n">' + f.def + '</span><small>guests</small></span><button type="button" data-act="plus" aria-label="More guests">+</button></span>' +
+        '<span class="f-est" data-est></span>' +
+        '<button class="enq-btn" type="button" data-enq>Enquire for this format</button>' +
+      '</div>';
+    var est = el.querySelector('[data-est]');
+    function renderEst(){
+      if (f.price) est.innerHTML = '<b>' + money(f.price * state[f.id]) + '</b><span>estimated starting total for ' + state[f.id] + ' guests</span>';
+      else est.innerHTML = '<b>Minimum applies</b><span>ask the events team for a seasonal quote</span>';
     }
-  }
-  document.getElementById('gMinus').addEventListener('click', function(){ guests = Math.max(selected.min, guests - 1); renderBar(true); });
-  document.getElementById('gPlus').addEventListener('click', function(){ guests = Math.min(selected.max, guests + 1); renderBar(true); });
-
-  /* Reveal the bar when the formats section arrives, and the cards with it */
-  if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.from('.fmt', { y: 46, opacity: 0, duration: 0.7, stagger: 0.09, ease: 'power3.out',
-      scrollTrigger: { trigger: '.fmt-grid', start: 'top 84%' } });
-    ScrollTrigger.create({ trigger: '.formats', start: 'top 65%', once: true, onEnter: function(){ renderBar(false); } });
-  } else {
-    bar.style.transform = 'translate(-50%, 0)'; barShown = true; renderBar(false);
-  }
-
-  /* Enquiry sheet */
-  var overlay = document.getElementById('overlay');
-  function openSheet(){
-    var est = estimate();
-    var rows = [
-      { label: selected.name, detail: selected.min + ' to ' + selected.max + ' guests · ' + selected.hours, value: est ? money(selected.price) + ' pp' : 'Minimum' },
-      { label: 'Guests', detail: 'Your party size', value: String(guests) }
-    ];
-    var list = document.getElementById('summaryList');
-    list.innerHTML = '';
-    rows.forEach(function(r){
-      var row = document.createElement('div');
-      row.className = 's-row';
-      row.innerHTML = '<div>' + r.label + '<span>' + r.detail + '</span></div><div>' + r.value + '</div>';
-      list.appendChild(row);
+    renderEst();
+    el.querySelector('[data-act="minus"]').addEventListener('click', function(){
+      state[f.id] = Math.max(f.min, state[f.id] - 1); el.querySelector('.qv .n').textContent = state[f.id]; renderEst();
     });
-    document.getElementById('summaryTotal').innerHTML = est
-      ? money(est) + '<small>starting estimate, before tax, service, alcohol and booking fee</small>'
-      : 'Ask the events team<small>food and beverage minimum applies</small>';
-    document.getElementById('formBox').style.display = 'block';
-    document.getElementById('confirmBox').style.display = 'none';
-    overlay.classList.add('open');
-    if (window.gsap) gsap.fromTo('.sheet', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' });
+    el.querySelector('[data-act="plus"]').addEventListener('click', function(){
+      state[f.id] = Math.min(f.max, state[f.id] + 1); el.querySelector('.qv .n').textContent = state[f.id]; renderEst();
+    });
+    el.querySelector('[data-enq]').addEventListener('click', function(){
+      var sel = document.getElementById('fFormat'); sel.value = f.id;
+      document.getElementById('fGuests').value = state[f.id];
+      updateFormEst();
+      document.getElementById('enquire').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    });
+    list.appendChild(el);
+  });
+
+  /* ---- Enquiry form ---- */
+  var sel = document.getElementById('fFormat');
+  FORMATS.forEach(function(f){
+    var o = document.createElement('option'); o.value = f.id; o.textContent = f.name + ' (' + f.min + ' to ' + f.max + ' guests)';
+    sel.appendChild(o);
+  });
+  sel.value = 'signature';
+  var guestsInput = document.getElementById('fGuests');
+  function currentFormat(){ return FORMATS.filter(function(f){ return f.id === sel.value; })[0]; }
+  function updateFormEst(){
+    var f = currentFormat(), g = parseInt(guestsInput.value, 10) || 0;
+    var box = document.getElementById('formEst');
+    if (f.price && g > 0) box.innerHTML = 'Estimated starting total: <b>' + money(f.price * g) + '</b> for ' + g + ' guests, before tax, service, alcohol and the booking fee.';
+    else if (!f.price) box.innerHTML = 'The Common Table is set by a food and beverage minimum. The events team will quote it for your date.';
+    else box.textContent = '';
   }
-  function closeSheet(){ overlay.classList.remove('open'); }
-  document.getElementById('enquireBtn').addEventListener('click', openSheet);
-  document.getElementById('cancelBtn').addEventListener('click', closeSheet);
-  document.getElementById('doneBtn').addEventListener('click', closeSheet);
-  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeSheet(); });
+  sel.addEventListener('change', updateFormEst);
+  guestsInput.addEventListener('input', updateFormEst);
+  updateFormEst();
 
   document.getElementById('sendBtn').addEventListener('click', function(){
-    var name = document.getElementById('custName').value.trim();
-    var email = document.getElementById('custEmail').value.trim();
-    var date = document.getElementById('eventDate').value;
-    var note = document.getElementById('custNote').value.trim();
-    var bad = null;
-    if (!name) bad = document.getElementById('custName');
-    else if (!email || email.indexOf('@') < 1) bad = document.getElementById('custEmail');
-    if (bad) {
-      bad.style.borderColor = '#C8432B'; bad.focus();
-      if (window.gsap) gsap.fromTo(bad, { x: -6 }, { x: 0, duration: 0.4, ease: 'elastic.out(1, 0.35)' });
-      return;
+    var name = document.getElementById('fName').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    var f = currentFormat();
+    var g = parseInt(guestsInput.value, 10) || 0;
+    if (!name || !email) {
+      var bad = !name ? document.getElementById('fName') : document.getElementById('fEmail');
+      bad.style.borderColor = '#d9a441'; bad.focus(); return;
     }
-    var est = estimate();
     var ref = 'CMN-' + Math.floor(1000 + Math.random() * 9000);
+    var date = document.getElementById('fDate').value || 'To be agreed';
+    var phone = document.getElementById('fPhone').value.trim();
+    var notes = document.getElementById('fNotes').value.trim();
     var lines = [
-      'Hello Leah,',
+      'Hello Leah,', '',
+      'I would like to enquire about a private event in The Room at Common.', '',
+      'Format: ' + f.name + ' (' + f.min + ' to ' + f.max + ' guests, ' + f.hours.toLowerCase() + ')',
+      'Guests: ' + g,
+      'Date: ' + date,
+      f.price ? 'Estimated starting total: ' + money(f.price * g) + ' (from ' + money(f.price) + ' per person, before tax, service, alcohol and booking fee)' : 'Pricing: food and beverage minimum, to be quoted',
       '',
-      'I would like to enquire about a private event at The Room at Common.',
-      '',
-      'Format: ' + selected.name,
-      'Guests: ' + guests,
-      est ? 'Starting estimate: ' + money(est) + ' (' + money(selected.price) + ' per person, before tax, service, alcohol and booking fee)'
-          : 'Pricing: food and beverage minimum applies, please advise the current minimum',
-      'Preferred date: ' + (date || 'Flexible, happy to discuss'),
       'Name: ' + name,
       'Email: ' + email
     ];
-    if (note) lines.push('Notes: ' + note);
-    lines.push('', 'Enquiry reference: ' + ref, '', 'Thank you.');
-    var href = 'mailto:eventcurator@commonrestaurant.com'
-      + '?subject=' + encodeURIComponent('Private event enquiry ' + ref + ' · ' + selected.name)
-      + '&body=' + encodeURIComponent(lines.join('\n'));
-    window.location.href = href;
-    document.getElementById('orderRef').textContent = ref;
+    if (phone) lines.push('Phone: ' + phone);
+    if (notes) lines.push('', 'Notes: ' + notes);
+    lines.push('', 'Enquiry reference: ' + ref);
+    var subject = 'Private event enquiry, ' + f.name + ' (' + ref + ')';
+    window.location.href = 'mailto:eventcurator@commonrestaurant.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    document.getElementById('refOut').textContent = ref;
     document.getElementById('formBox').style.display = 'none';
     document.getElementById('confirmBox').style.display = 'block';
+  });
+
+  /* ---- Chapter reveals (right side only) ---- */
+  var rvEls = document.querySelectorAll('.rv');
+  if (reduced || !('IntersectionObserver' in window)) {
+    rvEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    rvEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- The one quiet trick: panel photo crossfades when formats chapter enters ---- */
+  var panelImgs = document.querySelectorAll('#panelPhoto img');
+  var formatsSec = document.getElementById('formats');
+  if ('IntersectionObserver' in window && panelImgs.length === 2) {
+    var pio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { panelImgs[0].classList.remove('on'); panelImgs[1].classList.add('on'); }
+        else if (en.boundingClientRect.top > 0) { panelImgs[1].classList.remove('on'); panelImgs[0].classList.add('on'); }
+      });
+    }, { threshold: 0.05 });
+    pio.observe(formatsSec);
+  }
+
+  /* ---- FAQ accordion ---- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q'), a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+    });
   });
 })();
 </script>
